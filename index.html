@@ -35,8 +35,9 @@ body.locked{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:#3e2367 url("purple.jpg") center/cover;transition:opacity .9s ease,visibility .9s}
 #gate.gone{opacity:0;visibility:hidden}
 #gate .om{font-size:15px;letter-spacing:.2em;opacity:.85}
-#gate h1{font:400 clamp(60px,14vw,120px)/1 "Great Vibes",cursive;color:#fff;margin:18px 0 6px}
-#gate h1 span{display:block;font-size:.45em;color:var(--gold);margin:6px 0}
+#gate h1{margin:22px 0 6px;font-weight:400;color:#fff;text-align:center;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+#gate h1 b{display:block;font:500 clamp(46px,13vw,96px)/1.05 Cinzel,serif;letter-spacing:.06em;padding-left:.06em}
+#gate h1 span{display:block;font:500 clamp(14px,3.6vw,22px)/1 Cinzel,serif;letter-spacing:.5em;padding-left:.5em;color:var(--gold);margin:10px 0}
 #gate .d{font:500 clamp(18px,3vw,24px) "Cormorant Garamond",serif;letter-spacing:.1em;margin:14px 0 34px}
 #open{padding:16px 40px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe08a,#e9b43a 50%,#c88a1f);color:#2a1a40;font:600 17px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
@@ -47,7 +48,7 @@ body.locked{overflow:hidden}
 <div id="gate" role="dialog" aria-label="Open the invitation">
   <div>
     <div class="om">|| श्री महावीराय नमः ||</div>
-    <h1>Yash<span>weds</span>Savi</h1>
+    <h1><b>YASH</b><span>WEDS</span><b>SAVI</b></h1>
     <div class="d">16 &amp; 17 January 2027</div>
     <button id="open" type="button">Open Invitation</button>
     <small>Tap to open, with music 🎵</small>
@@ -65,12 +66,12 @@ body.locked{overflow:hidden}
 #hero .scene{position:relative;width:100%;margin:0 auto}
 #hero .scene img{display:block;width:100%;height:auto}
 #hero .title{position:absolute;left:0;right:0;top:min(12%,45vh);translate:0 -50%;text-align:center;font-family:Cinzel,serif;color:#fff;text-shadow:0 2px 24px rgba(90,20,80,.55);z-index:7;animation:fadein 2.2s ease both}
-#hero .title h1{font-size:clamp(34px,min(9.5vw,8vh),84px);letter-spacing:.05em}
+#hero .title h1{font-size:clamp(34px,min(9.5vw,8vh),84px);letter-spacing:.05em;padding-left:.05em}
 #hero .title .when{font:700 clamp(18px,2.6vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin-top:clamp(10px,2vw,22px)}
 #hero .title .where{font:700 clamp(13px,1.6vw,19px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin-top:4px;padding:0 16px}
 @media (max-width:600px){#hero .title{top:10px;translate:0 0}#hero .title h1{font-size:34px}#hero .title p{font-size:13px;margin:2px 0}#hero .title .when{font-size:17px;margin-top:6px}#hero .title .where{font-size:13.5px}}
 #hero .title .when,#hero .title .where{text-shadow:0 1px 3px rgba(60,10,50,.9),0 0 14px rgba(60,10,50,.6)}
-#hero .title p{font-size:clamp(14px,2.2vw,24px);letter-spacing:.5em;margin:6px 0}
+#hero .title p{font-size:clamp(14px,2.2vw,24px);letter-spacing:.5em;padding-left:.5em;margin:6px 0}
 @keyframes fadein{from{opacity:0;transform:translateY(-20px) scale(.96)}}
 .lanterns{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .lan{position:absolute;top:105%;width:var(--w);height:calc(var(--w)*1.25);border-radius:30% 30% 18% 18%/22% 22% 14% 14%;background:radial-gradient(ellipse at 50% 80%,#fff3a0 0%,#ffb12a 35%,#ff5a1e 75%,#e0306a 100%);box-shadow:0 0 calc(var(--w)*.8) rgba(255,150,40,.7);animation:rise var(--d) linear infinite,sway 5s ease-in-out infinite alternate;animation-delay:var(--dl),var(--dl);opacity:.95}
