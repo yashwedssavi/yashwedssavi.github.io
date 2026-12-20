@@ -76,8 +76,6 @@ body.locked{overflow:hidden}
 .lan::after{content:"";position:absolute;left:30%;right:30%;bottom:-6%;height:12%;border-radius:50%;background:#ffe9a0;filter:blur(2px)}
 @keyframes rise{from{top:105%}to{top:-15%}}
 @keyframes sway{from{transform:rotate(-4deg) translateX(-8px)}to{transform:rotate(4deg) translateX(8px)}}
-#hero .cue{position:fixed;bottom:84px;left:0;right:0;text-align:center;font:14px system-ui,sans-serif;color:#fff;z-index:8;text-shadow:0 1px 6px rgba(0,0,0,.6);animation:bob 2s ease-in-out infinite;transition:opacity .4s;pointer-events:none}
-#hero .cue.hide{opacity:0}
 @keyframes bob{50%{transform:translateY(8px)}}
 .rsvp{position:fixed;bottom:16px;right:16px;z-index:20;padding:10px 20px;border-radius:999px;background:#1a1030;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 #flare{position:relative;z-index:1;height:110vh;min-height:680px;background:#d8774f url("sand.jpg") center top repeat;overflow:hidden;margin-top:-1px}
@@ -94,7 +92,6 @@ body.locked{overflow:hidden}
     <img src="hero.jpg" alt="Sunset beach wedding: the groom waits at a floral mandap by the sea while the bride walks down a purple aisle between the guests" width="941" height="1672">
     <div class="title"><h1>YASH</h1><p>WEDS</p><h1>SAVI</h1><div class="when">16 &amp; 17 January 2027</div><div class="where">Orchha Palace Hotel &amp; Convention Centre, Orchha</div></div>
   </div>
-  <div class="cue">Scroll to open ↓</div>
 </div>
 <div id="flare">
   <div id="carpet" class="pat-plum"></div>
@@ -332,10 +329,6 @@ body.locked{overflow:hidden}
   };
   drawFlare();addEventListener('resize',drawFlare);
   addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){title.style.transform=`translateY(${y*.35}px)`;title.style.opacity=1-y/(innerHeight*.8)}},{passive:true});
-
-  // scroll hint: hide once the guest starts scrolling
-  const cueEl=document.querySelector('#hero .cue');
-  addEventListener('scroll',()=>cueEl.classList.toggle('hide',scrollY>40),{passive:true});
 
   // music + opening screen
   const song=document.getElementById('song'),gate=document.getElementById('gate'),mute=document.getElementById('mute');
