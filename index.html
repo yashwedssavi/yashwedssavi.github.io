@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="claude:search" content="A scrolling Indian wedding invitation website with an opening screen and background music, with a sunset beach scene and floating sky lanterns, a purple invite section with family blessings, gold framed event cards, a venue section with a route link, a teal meet the couple section with their photo, a message from the couple, an RSVP link and a live countdown. Also called a digital wedding card, e-invite or wedding microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--plum:#4C275D;--plum2:#3a1570;--teal:#2fc4b8;--teal2:#1fa89e;--navy:#232a6b;--gold:#e9b43a;--gold2:#a8741a;--rose:#e8326e;--cream:#fff6e6}
 *{box-sizing:border-box;min-width:0}
@@ -47,7 +47,7 @@ body.locked{overflow:hidden}
 <div id="gate" role="dialog" aria-label="Open the invitation">
   <div>
     <div class="om">|| श्री महावीराय नमः ||</div>
-    <h1>Yash<span>&amp;</span>Savi</h1>
+    <h1>Yash<span>weds</span>Savi</h1>
     <div class="d">16 &amp; 17 January 2027</div>
     <button id="open" type="button">Open Invitation</button>
     <small>Tap to open, with music 🎵</small>
@@ -62,13 +62,14 @@ body.locked{overflow:hidden}
 #hero{position:relative;background:#dd7852;overflow:hidden}
 #hero>.lanterns{z-index:5}
 #hero .stage{position:relative;overflow:hidden;background:#7e6cbe}
-#hero .scene{position:relative;width:100%;margin:0 auto;z-index:1}
+#hero .scene{position:relative;width:100%;margin:0 auto}
 #hero .scene img{display:block;width:100%;height:auto}
-#hero .title{position:absolute;left:0;right:0;top:min(12%,45vh);translate:0 -50%;text-align:center;font-family:Cinzel,serif;color:#fff;text-shadow:0 2px 24px rgba(90,20,80,.55);z-index:4;animation:fadein 2.2s ease both}
+#hero .title{position:absolute;left:0;right:0;top:min(12%,45vh);translate:0 -50%;text-align:center;font-family:Cinzel,serif;color:#fff;text-shadow:0 2px 24px rgba(90,20,80,.55);z-index:7;animation:fadein 2.2s ease both}
 #hero .title h1{font-size:clamp(34px,min(9.5vw,8vh),84px);letter-spacing:.05em}
-#hero .title .when{font:500 clamp(18px,2.6vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin-top:clamp(10px,2vw,22px)}
-#hero .title .where{font:400 clamp(13px,1.6vw,19px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin-top:4px;padding:0 16px}
-@media (max-width:600px){#hero .title{top:10px;translate:0 0}#hero .title h1{font-size:34px}#hero .title p{font-size:13px;margin:2px 0}#hero .title .when{font-size:17px;margin-top:6px}#hero .title .where{font-size:12px}}
+#hero .title .when{font:700 clamp(18px,2.6vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin-top:clamp(10px,2vw,22px)}
+#hero .title .where{font:700 clamp(13px,1.6vw,19px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin-top:4px;padding:0 16px}
+@media (max-width:600px){#hero .title{top:10px;translate:0 0}#hero .title h1{font-size:34px}#hero .title p{font-size:13px;margin:2px 0}#hero .title .when{font-size:17px;margin-top:6px}#hero .title .where{font-size:13.5px}}
+#hero .title .when,#hero .title .where{text-shadow:0 1px 3px rgba(60,10,50,.9),0 0 14px rgba(60,10,50,.6)}
 #hero .title p{font-size:clamp(14px,2.2vw,24px);letter-spacing:.5em;margin:6px 0}
 @keyframes fadein{from{opacity:0;transform:translateY(-20px) scale(.96)}}
 .lanterns{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
@@ -265,8 +266,8 @@ body.locked{overflow:hidden}
     reception:['#141a3a','#4a5aa8','M40 60 l4 8 l8 2 l-6 6 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -6 l8 -2z M150 50 l3 6 l6 1 l-4 4 l1 6 l-6 -3 l-6 3 l1 -6 l-4 -4 l6 -1z','#ffe7a0']
   };
   const ev=[
-    ['Gulabi Ishq','Haldi','haldi','Saturday, 16 January 2027','11:00 AM onwards','Let love bloom in shades of pink and sunshine!','Yellow or Pink'],
-    ['Glitter &amp; Glam','Sangeet &amp; Ring Ceremony','sangeet','Saturday, 16 January 2027','7:00 PM onwards','An evening of sparkling lights, endless music and a little extra bling!','Dress to dazzle: shimmer, sparkle and all things glamorous'],
+    ['Gulabi Ishq','Haldi','haldi','Saturday, 16 January 2027','12:00 Noon onwards','Let love bloom in shades of pink and sunshine!','Yellow or Pink'],
+    ['Glitter &amp; Glam','Sangeet &amp; Ring Ceremony','sangeet','Saturday, 16 January 2027','6:00 PM onwards','An evening of sparkling lights, endless music and a little extra bling!','Dress to dazzle: shimmer, sparkle and all things glamorous'],
     ['The Grand Procession','Baraat','baraat','Sunday, 17 January 2027','10:00 AM onwards','The celebrations get grander as the groom arrives with all the love, music and madness!','Your finest traditional attire'],
     ['A Promise for Eternity','The Wedding Pheras','phere','Sunday, 17 January 2027','1:00 PM onwards','Seven sacred vows, two hearts and a lifetime of togetherness.','Your finest traditional attire'],
     ['A Family Affair','With Sufi music','sufi','Sunday, 17 January 2027','7:00 PM onwards','','']
