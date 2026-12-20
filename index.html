@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://yashwedssavi.github.io/hero.jpg">
 <meta property="og:url" content="https://yashwedssavi.github.io/">
 <meta property="og:type" content="website">
-<meta name="claude:search" content="A scrolling Indian wedding invitation website with a sunset beach scene and floating sky lanterns, a purple invite section with family blessings, gold framed event cards, a teal meet the couple section with their photo, a message from the couple, an RSVP link and a live countdown. Also called a digital wedding card, e-invite or wedding microsite.">
+<meta name="claude:search" content="A scrolling Indian wedding invitation website with an opening screen and background music, with a sunset beach scene and floating sky lanterns, a purple invite section with family blessings, gold framed event cards, a venue section with a route link, a teal meet the couple section with their photo, a message from the couple, an RSVP link and a live countdown. Also called a digital wedding card, e-invite or wedding microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,32 @@ a{color:inherit}
 .reveal.in{opacity:1;transform:none}
 </style>
 </head>
-<body>
+<body class="locked">
+<style>
+body.locked{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:#3e2367 url("purple.jpg") center/cover;transition:opacity .9s ease,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .om{font-size:15px;letter-spacing:.2em;opacity:.85}
+#gate h1{font:400 clamp(60px,14vw,120px)/1 "Great Vibes",cursive;color:#fff;margin:18px 0 6px}
+#gate h1 span{display:block;font-size:.45em;color:var(--gold);margin:6px 0}
+#gate .d{font:500 clamp(18px,3vw,24px) "Cormorant Garamond",serif;letter-spacing:.1em;margin:14px 0 34px}
+#open{padding:16px 40px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe08a,#e9b43a 50%,#c88a1f);color:#2a1a40;font:600 17px system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#gate small{display:block;margin-top:14px;font:13px system-ui,sans-serif;opacity:.75}
+#mute{position:fixed;left:16px;bottom:16px;z-index:20;width:46px;height:46px;border-radius:50%;border:0;background:#1a1030;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
+#mute.on{display:block}
+</style>
+<div id="gate" role="dialog" aria-label="Open the invitation">
+  <div>
+    <div class="om">|| श्री महावीराय नमः ||</div>
+    <h1>Yash<span>&amp;</span>Savi</h1>
+    <div class="d">16 &amp; 17 January 2027</div>
+    <button id="open" type="button">Open Invitation</button>
+    <small>Tap to open, with music 🎵</small>
+  </div>
+</div>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" type="button" aria-label="Mute music">🔊</button>
 <a class="rsvp" href="https://forms.gle/sCB22Z2yjm295WNZ7" target="_blank" rel="noopener">RSVP</a>
 
 <!-- ============ HERO: painted beach scene + lanterns ============ -->
@@ -41,6 +66,9 @@ a{color:inherit}
 #hero .scene img{display:block;width:100%;height:auto}
 #hero .title{position:absolute;left:0;right:0;top:min(12%,45vh);translate:0 -50%;text-align:center;font-family:Cinzel,serif;color:#fff;text-shadow:0 2px 24px rgba(90,20,80,.55);z-index:4;animation:fadein 2.2s ease both}
 #hero .title h1{font-size:clamp(34px,min(9.5vw,8vh),84px);letter-spacing:.05em}
+#hero .title .when{font:500 clamp(18px,2.6vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin-top:clamp(10px,2vw,22px)}
+#hero .title .where{font:400 clamp(13px,1.6vw,19px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;margin-top:4px;padding:0 16px}
+@media (max-width:600px){#hero .title{top:10px;translate:0 0}#hero .title h1{font-size:34px}#hero .title p{font-size:13px;margin:2px 0}#hero .title .when{font-size:17px;margin-top:6px}#hero .title .where{font-size:12px}}
 #hero .title p{font-size:clamp(14px,2.2vw,24px);letter-spacing:.5em;margin:6px 0}
 @keyframes fadein{from{opacity:0;transform:translateY(-20px) scale(.96)}}
 .lanterns{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
@@ -63,7 +91,7 @@ a{color:inherit}
 <div class="stage">
   <div class="scene">
     <img src="hero.jpg" alt="Sunset beach wedding: the groom waits at a floral mandap by the sea while the bride walks down a purple aisle between the guests" width="941" height="1672">
-    <div class="title"><h1>YASH</h1><p>WEDS</p><h1>SAVI</h1></div>
+    <div class="title"><h1>YASH</h1><p>WEDS</p><h1>SAVI</h1><div class="when">16 &amp; 17 January 2027</div><div class="where">Orchha Palace Hotel &amp; Convention Centre, Orchha</div></div>
   </div>
   <div class="cue">Scroll to open ↓</div>
 </div>
@@ -92,7 +120,7 @@ a{color:inherit}
 #invite .rule{width:60px;height:1px;background:var(--cream);opacity:.5;margin:22px auto}
 #invite h2.big{font-family:Cinzel,serif;font-size:clamp(44px,7vw,72px);margin:20px 0 8px;letter-spacing:.06em}
 #invite .names{font-family:"Great Vibes",cursive;font-size:clamp(64px,12vw,130px);line-height:1;margin:24px 0;color:#fff}
-#invite .names{margin:30px 0 6px}
+#invite .names{margin:30px 0 10px;font-size:clamp(52px,10vw,104px)}
 #invite .names.amp{font-size:clamp(48px,8vw,80px);color:var(--gold);margin:26px 0 0}
 #invite .who{font-family:Cinzel,serif;font-size:22px;letter-spacing:.06em;margin-bottom:6px}
 #invite p{font-size:19px;margin:4px 0}
@@ -104,12 +132,10 @@ a{color:inherit}
       <p>you to join us in the wedding celebrations of</p>
     </div>
     <div class="couple reveal">
-      <div class="names">Yash</div>
-      <p class="who">Dr. Yash Jain</p>
+      <div class="names">Dr. Yash Jain</div>
       <p>Son of Mrs. Rakhi Jain &amp; Late Mr. Praveen Kumar Jain</p>
       <div class="names amp">&amp;</div>
-      <div class="names">Savi</div>
-      <p class="who">Dr. Savi Jain</p>
+      <div class="names">Dr. Savi Jain</div>
       <p>Daughter of Mrs. Sarika Jain &amp; Mr. Vishal Jain</p>
     </div>
     <div class="reveal">
@@ -129,6 +155,9 @@ a{color:inherit}
 .frame:hover{transform:rotate(-3deg) scale(1.04)}
 .frame img{width:100%;height:auto;display:block}
 .ev h3{font-size:30px}
+.ev .tag{font-style:italic;font-size:17px;opacity:.9;margin:10px auto 0;max-width:300px}
+.ev .dc{margin:14px auto 0;max-width:300px;padding:10px 14px;border:1px solid rgba(233,180,58,.55);border-radius:14px;font-size:17px}
+.ev .dc span{display:block;font:600 12px/1.4 Cinzel,serif;letter-spacing:.14em;color:var(--gold);margin-bottom:2px}
 .ev .sub{font-family:Cinzel,serif;font-size:14px;letter-spacing:.12em;color:var(--gold);margin:6px 0}
 .ev .d{font-size:16px;opacity:.9;margin:4px 0}
 .ev a{font-size:15px;color:var(--gold);text-underline-offset:4px}
@@ -137,6 +166,24 @@ a{color:inherit}
   <div class="wrap"><div class="grid" id="evgrid"></div></div>
 </section>
 
+
+<!-- ============ VENUE ============ -->
+<style>
+#venue{padding:10px 0 90px;text-align:center}
+#venue h2{font:400 clamp(40px,6vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;margin-bottom:10px}
+#venue p{font-size:20px;margin:0 0 28px}
+.burst{display:inline-grid;place-items:center;width:240px;height:240px;background:radial-gradient(circle,#ffd65a,#e9a92a 70%);clip-path:polygon(50% 0,56% 16%,68% 4%,69% 21%,84% 12%,80% 29%,96% 25%,86% 40%,100% 45%,88% 55%,99% 66%,83% 68%,90% 84%,74% 80%,73% 97%,62% 85%,50% 100%,38% 85%,27% 97%,26% 80%,10% 84%,17% 68%,1% 66%,12% 55%,0 45%,14% 40%,4% 25%,20% 29%,16% 12%,31% 21%,32% 4%,44% 16%);color:#3a1a4a;text-decoration:none;transition:transform .4s}
+.burst:hover{transform:rotate(8deg) scale(1.04)}
+.burst b{font:500 34px/1 "Cormorant Garamond",serif;display:block}
+.burst small{font:13px system-ui,sans-serif}
+</style>
+<section id="venue" class="pat-plum">
+  <div class="wrap reveal">
+    <h2>The Venue</h2>
+    <p>Orchha Palace Hotel &amp; Convention Centre<br>Orchha, Madhya Pradesh</p>
+    <a class="burst" href="https://www.google.com/maps/search/?api=1&amp;query=Orchha+Palace+Hotel+%26+Convention+Centre+Orchha" target="_blank" rel="noopener"><span><b>See the<br>route</b><small>Opens Google Maps</small></span></a>
+  </div>
+</section>
 
 <!-- ============ MEET BRIDE & GROOM ============ -->
 <style>
@@ -180,7 +227,8 @@ a{color:inherit}
 #count .rs h3{font-size:32px;margin-bottom:8px}
 #count .rs p{margin:0 0 20px;font-size:18px}
 .rbtn{display:inline-block;padding:14px 34px;border-radius:999px;background:var(--gold);color:#2a1a40;font:600 16px system-ui,sans-serif;text-decoration:none}
-#count footer{margin-top:60px;font:13px system-ui,sans-serif;opacity:.6}
+#count footer{margin-top:60px;font:400 clamp(20px,2.4vw,26px)/1.4 "Cormorant Garamond",Georgia,serif}
+#count footer b{font-family:"Great Vibes",cursive;font-weight:400;font-size:1.6em;color:var(--gold)}
 </style>
 <section id="count">
   <div class="wrap reveal">
@@ -192,7 +240,7 @@ a{color:inherit}
       <p>Kindly let us know if you'll be attending by filling in this short form.</p>
       <a class="rbtn" href="https://forms.gle/sCB22Z2yjm295WNZ7" target="_blank" rel="noopener">RSVP now</a>
     </div>
-    <footer>With love, the Jain families</footer>
+    <footer>With love &amp; blessings,<br><b>Dainik Vishwa Pariwar Family</b></footer>
   </div>
 </section>
 
@@ -219,11 +267,11 @@ a{color:inherit}
     reception:['#141a3a','#4a5aa8','M40 60 l4 8 l8 2 l-6 6 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -6 l8 -2z M150 50 l3 6 l6 1 l-4 4 l1 6 l-6 -3 l-6 3 l1 -6 l-4 -4 l6 -1z','#ffe7a0']
   };
   const ev=[
-    ['Gulabi Ishq','Haldi','haldi','Saturday, 16 January 2027','12 PM onwards'],
-    ['Rings, Rhythms &amp; Revelry','Engagement &amp; Sangeet','sangeet','Saturday, 16 January 2027','6 PM onwards'],
-    ['The Grand Procession','Baraat','baraat','Sunday, 17 January 2027','10 AM'],
-    ['A Promise for Eternity','Phere','phere','Sunday, 17 January 2027','2 PM onwards'],
-    ['A Family Affair','With Sufi music','sufi','Sunday, 17 January 2027','7 PM onwards']
+    ['Gulabi Ishq','Haldi','haldi','Saturday, 16 January 2027','11:00 AM onwards','Let love bloom in shades of pink and sunshine!','Yellow or Pink'],
+    ['Glitter &amp; Glam','Sangeet &amp; Ring Ceremony','sangeet','Saturday, 16 January 2027','7:00 PM onwards','An evening of sparkling lights, endless music and a little extra bling!','Dress to dazzle: shimmer, sparkle and all things glamorous'],
+    ['The Grand Procession','Baraat','baraat','Sunday, 17 January 2027','10:00 AM onwards','The celebrations get grander as the groom arrives with all the love, music and madness!','Your finest traditional attire'],
+    ['A Promise for Eternity','The Wedding Pheras','phere','Sunday, 17 January 2027','1:00 PM onwards','Seven sacred vows, two hearts and a lifetime of togetherness.','Your finest traditional attire'],
+    ['A Family Affair','With Sufi music','sufi','Sunday, 17 January 2027','7:00 PM onwards','','']
   ];
   // outfit colours per event: [his, hers]
   const outfit={mehendi:['#2e8b57','#f2c94c'],haldi:['#fff1c1','#ff5c95'],cocktail:['#1d1d2a','#3fb6c9'],prewed:['#f5e6c8','#9b5de5'],shaadi:['#f5e6c8','#c8102e'],reception:['#14182e','#e0b04a']};
@@ -258,9 +306,9 @@ a{color:inherit}
       <path d="M120 300 q14 -10 0 -24 q-14 14 0 24z"/>
     </g>
   </svg>`;
-  document.getElementById('evgrid').innerHTML=ev.map(([n,sub,k,d,t])=>{
+  document.getElementById('evgrid').innerHTML=ev.map(([n,sub,k,d,t,line,dc])=>{
     
-    return `<div class="ev reveal"><div class="frame"><img src="ev-${k}.webp" alt="${sub} illustration" loading="lazy"></div><h3>${n}</h3><p class="sub">${sub}</p><p class="d">${d}<br>${t}</p></div>`;
+    return `<div class="ev reveal"><div class="frame"><img src="ev-${k}.webp" alt="${sub} illustration" loading="lazy"></div><h3>${n}</h3><p class="sub">${sub}</p><p class="d">${d}<br>${t}</p>${line?`<p class="tag">${line}</p>`:``}${dc?`<p class="dc"><span>Dress code</span>${dc}</p>`:``}</div>`;
   }).join('');
 
 
@@ -284,8 +332,19 @@ a{color:inherit}
   drawFlare();addEventListener('resize',drawFlare);
   addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){title.style.transform=`translateY(${y*.35}px)`;title.style.opacity=1-y/(innerHeight*.8)}},{passive:true});
 
+  // music + opening screen
+  const song=document.getElementById('song'),gate=document.getElementById('gate'),mute=document.getElementById('mute');
+  document.getElementById('open').addEventListener('click',()=>{
+    song.volume=.8; song.play().catch(()=>{});
+    gate.classList.add('gone'); document.body.classList.remove('locked'); mute.classList.add('on');
+  });
+  mute.addEventListener('click',()=>{
+    if(song.paused){song.play().catch(()=>{});mute.textContent='🔊';mute.setAttribute('aria-label','Mute music')}
+    else{song.pause();mute.textContent='🔇';mute.setAttribute('aria-label','Play music')}
+  });
+
   // countdown
-  const target=new Date(2027,0,17,14,0,0);
+  const target=new Date(2027,0,17,13,0,0);
   const pad=n=>String(n).padStart(2,'0');
   const tick=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));
     document.getElementById('cd').textContent=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad).join(':')};
